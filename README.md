@@ -1,56 +1,46 @@
-# Robot Control Dashboard 更新程式
+<div align="center">
 
-> 下載：到右邊的 **Releases** → 最新版 → `RobotDashboard_Update_p10.exe`
+<img src="docs/icon.png" width="96" alt="">
 
-**一句話：下載一個 exe → 雙擊 → 照畫面按「開始更新」。約 2 分鐘，不用打任何指令、不用裝 Python。**
+# Robot Control Dashboard Updater
 
-這個程式只更新**已經裝好**看板的電腦，不做全新安裝。
+一個 exe，把已安裝的看板升到最新版。不用打指令、不用裝 Python。
 
----
+[![Release](https://img.shields.io/github/v/release/amompig/RobotControlDashboard?label=%E6%9C%80%E6%96%B0%E7%89%88)](https://github.com/amompig/RobotControlDashboard/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/amompig/RobotControlDashboard/total?label=%E4%B8%8B%E8%BC%89)](https://github.com/amompig/RobotControlDashboard/releases)
+![Windows](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
 
-## 開始前
-- ⚠️ 所有機器人都跑在看板裡。更新時要關掉看板 ＝ 所有機器人暫停。挑沒有機器人在做事的時間。
-- 對話記錄不會不見；更新完再逐台按 ▶ 啟動就好。
-- 會自動備份舊版，可以退回（見最後一節）。
+### [⬇ 下載最新版](https://github.com/amompig/RobotControlDashboard/releases/latest)
 
-## 步驟
-
-### 1. 下載
-到本頁右邊 **Releases** 下載 `RobotDashboard_Update_p10.exe`（約 110 MB），放桌面就好。
-
-### 2. 雙擊
-第一次打開，Windows 可能跳出藍色畫面「Windows 已保護您的電腦」：
-1. 按「**其他資訊**」
-2. 按「**仍要執行**」
-
-（原因：這個程式沒有數位簽章，不是病毒。）
-
-防毒軟體擋下時：選「允許」，或從隔離區還原。
-
-### 3. 看檢查結果
-畫面打開會自動檢查，列出：
-- 看板裝在哪
-- 有幾台機器人（名字）
-- 新版檔案核對：OK
-- 磁碟空間：OK
-- 看板是否開著
-
-### 4. 關掉看板
-畫面寫「**請先關掉看板**」時：
-- 按看板**整個視窗**最右上角的 ✕（裡面小格子的 ✕ 不算）
-- 不用回來按任何東西，「開始更新」按鈕會自己亮起
-
-（更新程式不會幫你關看板。）
-
-### 5. 按「開始更新」
-畫面會顯示進度，這時不能關視窗。完成後新版看板會自己打開。
-
-### 6. 啟動機器人
-在新版看板逐台按「▶ 啟動」。
+</div>
 
 ---
 
-## 畫面可能出現的結果
+## 快速開始
+
+| | |
+|---|---|
+| **1. 下載** | 到 [Releases](https://github.com/amompig/RobotControlDashboard/releases/latest) 下載 `RobotDashboard_Update_*.exe`（約 110 MB） |
+| **2. 雙擊** | 出現「Windows 已保護您的電腦」→ 按「其他資訊」→「仍要執行」 |
+| **3. 關看板** | 按看板**整個視窗**最右上角的 ✕，「開始更新」會自己亮起 |
+| **4. 開始更新** | 約 2 分鐘，完成後新版看板自己打開 |
+| **5. 啟動機器人** | 在新版看板逐台按 ▶ |
+
+> [!WARNING]
+> 更新時要關掉看板，所有機器人會暫停。挑沒有機器人在做事的時間。對話記錄不會不見。
+
+## 特色
+
+- **自動找看板**：常見位置都找；找不到就讓你選資料夾。
+- **先檢查再動手**：核對新版檔案、磁碟空間、看板有沒有開著。
+- **自動備份**：舊版看板、機器人設定都留一份，不刪任何舊備份。
+- **可退回**：出問題照下面步驟換回舊版。
+- **只更新、不安裝**：沒裝過看板的電腦不會被改動。
+
+## 常見問題
+
+<details>
+<summary>畫面出現的結果是什麼意思？</summary>
 
 | 畫面寫 | 意思 | 怎麼做 |
 |---|---|---|
@@ -62,25 +52,44 @@
 | 更新程式已經開著了 | 開了兩次 | 用已經開著的那個視窗 |
 | 有 N 條看板 hook 寫法不同沒改到 | 小問題 | 更新完在看板按「更新」修 |
 
-每個結果畫面都有「打開記錄」，記錄在 `<看板資料夾>\logs\update-p10.log`。有問題把記錄內容給維護的人看。
+每個結果畫面都有「打開記錄」：`<看板資料夾>\logs\update-p10.log`。
+</details>
 
----
+<details>
+<summary>為什麼 Windows 或防毒軟體會擋？</summary>
 
-## 自動做的備份
-- 舊版看板：`<看板資料夾>\RobotDashboard.exe.bak.<更新日期>`
-- 機器人設定：`<看板資料夾>\state.json.bak.<更新日期>`
-- Claude 設定（只有真的要改時）：`%USERPROFILE%\.claude\settings.json.bak-hookguard-<更新日期>`
-- 舊備份一份都不刪；同一天重跑也不會蓋掉第一次的備份。
+程式沒有數位簽章。Windows 藍色畫面按「其他資訊 → 仍要執行」；防毒軟體擋下時選「允許」，或從隔離區還原。想確認檔案沒被改過，見「核對檔案」。
+</details>
 
-## 退回舊版
+<details>
+<summary>自動備份放在哪？</summary>
+
+- 舊版看板：`<看板資料夾>\RobotDashboard.exe.bak.<日期>`
+- 機器人設定：`<看板資料夾>\state.json.bak.<日期>`
+- Claude 設定（只有真的要改時）：`%USERPROFILE%\.claude\settings.json.bak-hookguard-<日期>`
+
+同一天重跑也不會蓋掉第一次的備份。
+</details>
+
+<details>
+<summary>怎麼退回舊版？</summary>
+
 1. 關掉看板。
-2. 打開看板資料夾：
-   - 把 `RobotDashboard.exe` 改名成 `RobotDashboard.exe.failed`
-   - 把 `RobotDashboard.exe.bak.<更新日期>` 複製一份，改名成 `RobotDashboard.exe`
-3. `state.json` 通常不用退。只有舊版打開後機器人不見或設定怪怪的，才把現在的 `state.json` 改名成 `state.json.new`，再把 `state.json.bak.<更新日期>` 複製一份改名成 `state.json`。
+2. 在看板資料夾：把 `RobotDashboard.exe` 改名成 `RobotDashboard.exe.failed`；把 `RobotDashboard.exe.bak.<日期>` 複製一份，改名成 `RobotDashboard.exe`。
+3. `state.json` 通常不用退。只有舊版打開後機器人不見或設定怪怪的，才把現在的 `state.json` 改名成 `state.json.new`，再把 `state.json.bak.<日期>` 複製一份改名成 `state.json`。
 4. Claude 設定不用退（新舊版都相容）。
-5. 雙擊 `RobotDashboard.exe` 打開舊版，逐台啟動機器人。
-6. 如果有「RobotDashboard 任務同步」排程：開「工作排程器」確認它是「已啟用」。
+5. 雙擊 `RobotDashboard.exe`，逐台啟動機器人。
+6. 有「RobotDashboard 任務同步」排程的話：開「工作排程器」確認它是「已啟用」。
+</details>
 
-## 核對檔案（可選）
-在下載的 exe 上按右鍵 → 內容看大小；或用 PowerShell `Get-FileHash` 對照 Release 頁面寫的 SHA256。
+<details>
+<summary>核對檔案</summary>
+
+在 exe 上按右鍵 → 內容看大小，或用 PowerShell `Get-FileHash` 對照 Release 頁面寫的 SHA256。
+</details>
+
+<details>
+<summary>Release 頁的「Source code (zip)」是什麼？</summary>
+
+GitHub 自動附在每個 Release 上，內容只是本頁說明，不含程式。下載 exe 就好。
+</details>
